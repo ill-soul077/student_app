@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+        .topbar { background: #007bff; color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .topbar h2 { margin: 0; font-size: 18px; }
+        .topbar a { color: white; text-decoration: none; background: #dc3545; padding: 6px 14px; border-radius: 4px; font-size: 13px; }
+        .tabs { background: white; border-bottom: 1px solid #ddd; padding: 0 20px; display: flex; gap: 0; }
+        .tabs a { padding: 12px 20px; text-decoration: none; color: #555; font-size: 14px; border-bottom: 3px solid transparent; }
+        .tabs a.active { color: #007bff; border-bottom-color: #007bff; font-weight: bold; }
+        .content { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { background: #f8f9fa; font-weight: bold; color: #555; }
+        .card { background: white; padding: 20px; border-radius: 6px; margin-bottom: 15px; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .form-group textarea { resize: vertical; min-height: 50px; }
+        .btn { padding: 7px 14px; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; color: white; }
+        .btn-blue { background: #007bff; }
+        .btn-blue:hover { background: #0056b3; }
+        .btn-red { background: #dc3545; }
+        .btn-red:hover { background: #c82333; }
+        .empty { color: #999; padding: 20px 0; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+    <h2>Welcome, <span th:text="${userDetails.user.username}">Teacher</span> (Teacher)</h2>
+    <a th:href="@{/logout}">Logout</a>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+    <a th:href="@{/teacher/courses(tab='students')}" th:classappend="${tab == 'students'} ? 'active'">Students</a>
+    <a th:href="@{/teacher/courses(tab='courses')}" th:classappend="${tab == 'courses'} ? 'active'">Courses</a>
+    <a th:href="@{/teacher/courses(tab='teachers')}" th:classappend="${tab == 'teachers'} ? 'active'">Teachers</a>
+    <a th:href="@{/teacher/courses(tab='profile')}" th:classappend="${tab == 'profile'} ? 'active'">My Profile</a>
+</div>
+
+<div class="content">
+
+    <!-- ===== STUDENTS TAB (editable) ===== -->
+    <div th:if="${tab == 'students'}">
+        <h3>All Students</h3>
+        <table th:if="${!students.isEmpty()}">
+            <tr><th>#</th><th>Username</th><th>Action</th></tr>
+            <tr th:each="s, stat : ${students}">
+                <td th:text="${stat.index + 1}">1</td>
+                <td th:text="${s.username}">-</td>
+                <td>
+                    <form th:action="@{/teacher/students/delete/{id}(id=${s.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-red"
+                                onclick="return confirm('Delete this student?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+        <p th:if="${students.isEmpty()}" class="empty">No students registered yet.</p>
+    </div>
+
+    <!-- ===== COURSES TAB (editable) ===== -->
+    <div th:if="${tab == 'courses'}">
+
+        <!-- Create Course Form -->
+        <h3>Create New Course</h3>
+        <div class="card">
+            <form th:action="@{/teacher/courses}" method="post">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="title" required placeholder="e.g. CSE 101"/>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" required placeholder="Course description"></textarea>
+                </div>
+                <button type="submit" class="btn btn-blue">Create</button>
+            </form>
+        </div>
+
+        <!-- All Courses -->
+        <h3>All Courses</h3>
+        <table th:if="${!courses.isEmpty()}">
+            <tr><th>Course</th><th>Description</th><th>Instructor</th><th>Action</th></tr>
+            <tr th:each="c : ${courses}">
+                <td th:text="${c.title}">-</td>
+                <td th:text="${c.description}">-</td>
+                <td th:text="${c.teacher?.username}">-</td>
+                <td>
+                    <form th:if="${c.teacher != null and c.teacher.id == userDetails.user.id}"
+                          th:action="@{/teacher/courses/delete/{id}(id=${c.id})}" method="post" style="margin:0;">
+                        <button type="submit" class="btn btn-red"
+                                onclick="return confirm('Delete this course?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        </table>
+        <p th:if="${courses.isEmpty()}" class="empty">No courses yet.</p>
+    </div>
+
+    <!-- ===== TEACHERS TAB (view only) ===== -->
+    <div th:if="${tab == 'teachers'}">
+        <h3>All Teachers</h3>
+        <table th:if="${!teachers.isEmpty()}">
+            <tr><th>#</th><th>Username</th></tr>
+            <tr th:each="t, stat : ${teachers}">
+                <td th:text="${stat.index + 1}">1</td>
+                <td th:text="${t.username}">-</td>
+            </tr>
+        </table>
+        <p th:if="${teachers.isEmpty()}" class="empty">No teachers registered yet.</p>
+    </div>
+
+    <!-- ===== MY PROFILE TAB (editable) ===== -->
+    <div th:if="${tab == 'profile'}">
+        <h3>My Profile</h3>
+        <div class="card">
+            <form th:action="@{/teacher/profile}" method="post">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" th:value="${userDetails.user.username}" required/>
+                </div>
+                <div class="form-group">
+                    <label>New Password (leave blank to keep current)</label>
+                    <input type="password" name="password" placeholder="Enter new password"/>
+                </div>
+                <button type="submit" class="btn btn-blue">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
