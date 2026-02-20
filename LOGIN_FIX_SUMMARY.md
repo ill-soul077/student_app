@@ -1,6 +1,6 @@
 # Student App - Bug Fixes Summary
 
-## Issues Fixed
+## Issues Fixed (sexxxx)
 
 ### 1. Registration Error (400 Bad Request)
 **Problem:** When registering, the form was binding the `role` field directly to the `User.role` enum, causing a type conversion error.
