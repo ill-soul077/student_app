@@ -1,0 +1,159 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< edu.example:studentapp >-----------------------
+[INFO] Building studentapp 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ studentapp ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ studentapp ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ studentapp ---
+[INFO] skip non existing resourceDirectory E:\3_2\Lab\SWE\studentapp\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ studentapp ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 6 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ studentapp ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.example.studentapp.IntegrationTest
+22:27:03.515 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.example.studentapp.IntegrationTest]: IntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:27:03.630 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.example.studentapp.StudentappApplication for test class edu.example.studentapp.IntegrationTest
+22:27:03.837 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v3.2.12)
+
+2026-02-20T22:27:04.223+06:00  INFO 33872 --- [           main] edu.example.studentapp.IntegrationTest   : Starting IntegrationTest using Java 22.0.2 with PID 33872 (started by hassa in E:\3_2\Lab\SWE\studentapp)
+2026-02-20T22:27:04.225+06:00  INFO 33872 --- [           main] edu.example.studentapp.IntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-02-20T22:27:05.045+06:00  INFO 33872 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-20T22:27:05.101+06:00  INFO 33872 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 3 JPA repository interfaces.
+2026-02-20T22:27:05.703+06:00  INFO 33872 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-20T22:27:05.791+06:00  INFO 33872 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.10.Final
+2026-02-20T22:27:05.833+06:00  INFO 33872 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-20T22:27:06.150+06:00  INFO 33872 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-20T22:27:06.179+06:00  INFO 33872 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-20T22:27:06.364+06:00  INFO 33872 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2026-02-20T22:27:06.365+06:00  INFO 33872 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-20T22:27:07.170+06:00  INFO 33872 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-20T22:27:07.226+06:00  INFO 33872 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-20T22:27:07.670+06:00  WARN 33872 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-20T22:27:07.820+06:00  INFO 33872 --- [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2026-02-20T22:27:08.080+06:00  INFO 33872 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@c651286, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@40304938, org.springframework.security.web.context.SecurityContextHolderFilter@2fb24ad8, org.springframework.security.web.header.HeaderWriterFilter@1bd53c5c, org.springframework.security.web.authentication.logout.LogoutFilter@79aa675b, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@1a6df932, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@7da40bf4, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5ab70df7, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@5a3d52a0, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1d160161, org.springframework.security.web.access.ExceptionTranslationFilter@65cf8da0, org.springframework.security.web.access.intercept.AuthorizationFilter@32f2de5c]
+2026-02-20T22:27:08.374+06:00  INFO 33872 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testdb'
+2026-02-20T22:27:08.479+06:00  INFO 33872 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-02-20T22:27:08.479+06:00  INFO 33872 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-02-20T22:27:08.481+06:00  INFO 33872 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-02-20T22:27:08.498+06:00  INFO 33872 --- [           main] edu.example.studentapp.IntegrationTest   : Started IntegrationTest in 4.677 seconds (process running for 5.753)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\hassa\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-02-20T22:27:09.869+06:00  WARN 33872 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpMediaTypeNotSupportedException: Content-Type is not supported]
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /teacher/courses
+       Parameters = {title=[CSE 303], description=[Integration Testing]}
+          Headers = [Authorization:"Basic aW50VGVhY2hlcjp0ZWFjaGVyUGFzcw=="]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = null
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.HttpMediaTypeNotSupportedException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 415
+    Error message = Content-Type 'null' is not supported.
+          Headers = [Accept:"application/json, application/x-www-form-urlencoded", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 10, Failures: 1, Errors: 2, Skipped: 0, Time elapsed: 7.011 s <<< FAILURE! -- in edu.example.studentapp.IntegrationTest
+[ERROR] edu.example.studentapp.IntegrationTest.teacherCreatesCourse -- Time elapsed: 0.075 s <<< FAILURE!
+java.lang.AssertionError: Range for response status value 415 expected:<REDIRECTION> but was:<CLIENT_ERROR>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$is3xxRedirection$4(StatusResultMatchers.java:87)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.example.studentapp.IntegrationTest.teacherCreatesCourse(IntegrationTest.java:159)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] edu.example.studentapp.IntegrationTest.studentEnrollsInCourse -- Time elapsed: 0.005 s <<< ERROR!
+java.util.NoSuchElementException: No value present
+	at java.base/java.util.Optional.orElseThrow(Optional.java:377)
+	at edu.example.studentapp.IntegrationTest.studentEnrollsInCourse(IntegrationTest.java:201)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] edu.example.studentapp.IntegrationTest.teacherDeletesCourse -- Time elapsed: 0.006 s <<< ERROR!
+java.util.NoSuchElementException: No value present
+	at java.base/java.util.Optional.orElseThrow(Optional.java:377)
+	at edu.example.studentapp.IntegrationTest.teacherDeletesCourse(IntegrationTest.java:243)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   IntegrationTest.teacherCreatesCourse:159 Range for response status value 415 expected:<REDIRECTION> but was:<CLIENT_ERROR>
+[ERROR] Errors: 
+[ERROR]   IntegrationTest.studentEnrollsInCourse:201 » NoSuchElement No value present
+[ERROR]   IntegrationTest.teacherDeletesCourse:243 » NoSuchElement No value present
+[INFO] 
+[ERROR] Tests run: 10, Failures: 1, Errors: 2, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.648 s
+[INFO] Finished at: 2026-02-20T22:27:10+06:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project studentapp: There are test failures.
+[ERROR] 
+[ERROR] Please refer to E:\3_2\Lab\SWE\studentapp\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,61 @@
+name: CI - Unit and Integration Tests
+
+# Trigger on push to any branch and pull requests to main
+on:
+  push:
+    branches: [ "*" ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout Code
+      uses: actions/checkout@v4
+
+    - name: ☕ Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+
+    - name: 🔧 Make Maven Wrapper Executable
+      run: chmod +x ./mvnw
+
+    - name: 🧪 Run Unit Tests
+      run: |
+        echo "Running Unit Tests..."
+        ./mvnw test -Dtest="*Test,*RepositoryTest,*ControllerTest" -DfailIfNoTests=false
+
+    - name: 🌐 Run Integration Tests
+      run: |
+        echo "Running Integration Tests..."
+        ./mvnw test -Dtest="*IntegrationTest" -DfailIfNoTests=false
+
+    - name: 🏃‍♂️ Run All Tests
+      run: |
+        echo "Running Complete Test Suite..."
+        ./mvnw test
+
+    - name: 📊 Upload Test Results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: target/surefire-reports/
+        retention-days: 7
+
+    - name: ✅ Success Notification
+      if: success()
+      run: echo "🎉 All tests passed successfully!"
+
+    - name: ❌ Failure Notification
+      if: failure()
+      run: |
+        echo "💥 Tests failed!"
+        echo "Check the logs above for details"
+        exit 1
