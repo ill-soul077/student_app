@@ -98,9 +98,7 @@ class IntegrationTest {
         assertEquals(Role.ROLE_STUDENT, student.getRole());
     }
 
-    // ============================
-    // 2. SECURITY / ACCESS CONTROL
-    // ============================
+
 
     /**
      * Unauthenticated user visiting / is redirected to /login.
