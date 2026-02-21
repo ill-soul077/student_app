@@ -1,17 +1,14 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:testdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: password
-
-  h2:
-    console:
-      enabled: true # Access at http://localhost:8080/h2-console
+    url: jdbc:postgresql://localhost:5433/studentdb
+    driver-class-name: org.postgresql.Driver
+    username: student_user
+    password: secret123
 
   jpa:
     hibernate:
       ddl-auto: update
+    show-sql: true
     properties:
       hibernate:
         format_sql: true
