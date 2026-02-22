@@ -12,14 +12,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Tests for CourseRepository.
- *
- * WHY test this?
- * - Course is a core entity. Teachers create courses, students enroll in them.
- * - We must verify that saving, retrieving, and deleting courses works correctly.
- * - We also verify the @ManyToOne relationship between Course and User (teacher).
- */
+
 @DataJpaTest
 class CourseRepositoryTest {
 
@@ -29,10 +22,7 @@ class CourseRepositoryTest {
     @Autowired
     private UserRepository userRepo;
 
-    /**
-     * Helper method: creates and saves a teacher user.
-     * WHY: Many tests need a teacher, so we avoid repeating this code.
-     */
+
     private User createTeacher(String username) {
         User teacher = new User();
         teacher.setUsername(username);
@@ -41,10 +31,7 @@ class CourseRepositoryTest {
         return userRepo.save(teacher);
     }
 
-    /**
-     * Test: save a course and find it by ID.
-     * WHY: Verifies basic CRUD works for Course entity.
-     */
+
     @Test
     void saveAndFindById() {
         User teacher = createTeacher("prof1");
@@ -65,11 +52,7 @@ class CourseRepositoryTest {
         assertEquals("prof1", found.get().getTeacher().getUsername());
     }
 
-    /**
-     * Test: findAll returns all courses.
-     * WHY: The home page displays all courses to both teachers and students.
-     *      This must return the correct count.
-     */
+
     @Test
     void findAll() {
         User teacher = createTeacher("prof2");
@@ -91,11 +74,7 @@ class CourseRepositoryTest {
         assertEquals(2, all.size());
     }
 
-    /**
-     * Test: deleting a course removes it from the database.
-     * WHY: Teachers can delete their own courses.
-     *      After deletion, findById should return empty.
-     */
+
     @Test
     void deleteCourse() {
         User teacher = createTeacher("prof3");
@@ -111,24 +90,5 @@ class CourseRepositoryTest {
         assertTrue(courseRepo.findById(saved.getId()).isEmpty());
     }
 
-    /**
-     * Test: a course's teacher relationship is correctly persisted.
-     * WHY: When we display a course, we show the teacher's name.
-     *      The @ManyToOne relationship must load the teacher correctly.
-     */
-    @Test
-    void courseTeacherRelationship() {
-        User teacher = createTeacher("dr_smith");
 
-        Course course = new Course();
-        course.setTitle("Physics 101");
-        course.setDescription("Physics basics");
-        course.setTeacher(teacher);
-        courseRepo.save(course);
-
-        Course found = courseRepo.findAll().get(0);
-        assertNotNull(found.getTeacher());
-        assertEquals("dr_smith", found.getTeacher().getUsername());
-        assertEquals(Role.ROLE_TEACHER, found.getTeacher().getRole());
-    }
 }

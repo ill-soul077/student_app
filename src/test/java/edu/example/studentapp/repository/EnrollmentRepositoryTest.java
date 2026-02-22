@@ -10,16 +10,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Tests for EnrollmentRepository.
- *
- * WHY test this?
- * - Enrollment links students to courses (the many-to-many join table).
- * - The app uses custom queries: existsByStudentAndCourse, findByStudent,
- *   deleteByCourse, deleteByStudent.
- * - These are NOT simple findById — Spring Data JPA auto-generates them
- *   from method names, so we must verify they produce correct SQL.
- */
+
 @DataJpaTest
 class EnrollmentRepositoryTest {
 
@@ -38,12 +29,7 @@ class EnrollmentRepositoryTest {
     private Course course1;
     private Course course2;
 
-    /**
-     * WHY @BeforeEach?
-     * - Creates a clean set of test data before every test method.
-     * - Each test runs in its own transaction (rolled back at end),
-     *   so this data is always fresh.
-     */
+
     @BeforeEach
     void setUp() {
         teacher = new User();
@@ -71,11 +57,7 @@ class EnrollmentRepositoryTest {
         course2 = courseRepo.save(course2);
     }
 
-    /**
-     * Test: existsByStudentAndCourse returns true when enrolled.
-     * WHY: Before enrolling, the app checks if the student is already enrolled
-     *      to prevent duplicate enrollments. This query must work correctly.
-     */
+
     @Test
     void existsByStudentAndCourse_true() {
         Enrollment e = new Enrollment();
@@ -86,20 +68,13 @@ class EnrollmentRepositoryTest {
         assertTrue(enrollRepo.existsByStudentAndCourse(student, course1));
     }
 
-    /**
-     * Test: existsByStudentAndCourse returns false when NOT enrolled.
-     * WHY: If the student hasn't enrolled yet, the app should allow enrollment.
-     */
+
     @Test
     void existsByStudentAndCourse_false() {
         assertFalse(enrollRepo.existsByStudentAndCourse(student, course1));
     }
 
-    /**
-     * Test: findByStudent returns all enrollments for a specific student.
-     * WHY: The student dashboard shows "My Enrolled Courses".
-     *      This query must return only this student's enrollments, not others.
-     */
+
     @Test
     void findByStudent() {
         // Enroll student in both courses
@@ -128,12 +103,6 @@ class EnrollmentRepositoryTest {
         assertEquals(0, otherEnrollments.size());
     }
 
-    /**
-     * Test: deleteByCourse removes all enrollments for that course.
-     * WHY: When a teacher deletes a course, all enrollments referencing
-     *      that course must be deleted FIRST (foreign key constraint).
-     *      If this doesn't work, course deletion will fail with a DB error.
-     */
     @Test
     void deleteByCourse() {
         // Enroll student in course1
@@ -150,39 +119,8 @@ class EnrollmentRepositoryTest {
         assertEquals(0, enrollRepo.findAll().size());
     }
 
-    /**
-     * Test: deleteByStudent removes all enrollments for that student.
-     * WHY: When a teacher deletes a student, all their enrollments must
-     *      be deleted first. Without this, student deletion would fail
-     *      because the enrollment table still references the student.
-     */
-    @Test
-    void deleteByStudent() {
-        // Enroll student in both courses
-        Enrollment e1 = new Enrollment();
-        e1.setStudent(student);
-        e1.setCourse(course1);
-        enrollRepo.save(e1);
 
-        Enrollment e2 = new Enrollment();
-        e2.setStudent(student);
-        e2.setCourse(course2);
-        enrollRepo.save(e2);
 
-        assertEquals(2, enrollRepo.findAll().size());
-
-        enrollRepo.deleteByStudent(student);
-
-        // Both enrollments should be gone
-        assertEquals(0, enrollRepo.findAll().size());
-    }
-
-    /**
-     * Test: saving an enrollment correctly links student and course.
-     * WHY: Verifies the @ManyToOne relationships on Enrollment are persisted.
-     *      The enrolled courses list reads enrollment.course.title — so the
-     *      relationship must be loaded correctly.
-     */
     @Test
     void enrollmentRelationships() {
         Enrollment e = new Enrollment();

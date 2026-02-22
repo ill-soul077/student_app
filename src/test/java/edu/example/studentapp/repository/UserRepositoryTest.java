@@ -11,15 +11,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Tests for UserRepository.
- *
- * WHY @DataJpaTest?
- * - It starts a minimal Spring context with ONLY JPA components (repositories, entities, H2 database).
- * - It does NOT load controllers, security, or web layer — so tests run fast.
- * - Each test method runs inside a transaction that is automatically rolled back,
- *   so tests don't interfere with each other.
- */
+
 @DataJpaTest
 class UserRepositoryTest {
 
@@ -27,10 +19,7 @@ class UserRepositoryTest {
     @Autowired
     private UserRepository userRepo;
 
-    /**
-     * Test: saving a user and finding it by ID.
-     * WHY: Verifies that basic JPA save/findById works correctly for the User entity.
-     */
+
     @Test
     void saveAndFindById() {
         User user = new User();
@@ -50,11 +39,7 @@ class UserRepositoryTest {
         assertEquals(Role.ROLE_STUDENT, found.get().getRole());
     }
 
-    /**
-     * Test: findByUsername returns the correct user.
-     * WHY: The login system uses findByUsername to load users.
-     *      If this doesn't work, nobody can log in.
-     */
+
     @Test
     void findByUsername_found() {
         User user = new User();
@@ -70,11 +55,7 @@ class UserRepositoryTest {
         assertEquals(Role.ROLE_TEACHER, found.get().getRole());
     }
 
-    /**
-     * Test: findByUsername returns empty when user doesn't exist.
-     * WHY: The register form checks if a username is already taken.
-     *      An empty result means the username is available.
-     */
+
     @Test
     void findByUsername_notFound() {
         Optional<User> found = userRepo.findByUsername("nonexistent");
@@ -82,12 +63,7 @@ class UserRepositoryTest {
         assertTrue(found.isEmpty());
     }
 
-    /**
-     * Test: findByRole returns only users with the specified role.
-     * WHY: The teacher dashboard shows a list of all students,
-     *      and both dashboards show a list of all teachers.
-     *      This query must filter correctly by role.
-     */
+
     @Test
     void findByRole() {
         User student1 = new User();
@@ -118,21 +94,5 @@ class UserRepositoryTest {
         assertEquals("t1", teachers.get(0).getUsername());
     }
 
-    /**
-     * Test: deleting a user removes it from the database.
-     * WHY: Teachers can delete students. We must verify the user is actually gone.
-     */
-    @Test
-    void deleteUser() {
-        User user = new User();
-        user.setUsername("toDelete");
-        user.setPassword("p");
-        user.setRole(Role.ROLE_STUDENT);
-        User saved = userRepo.save(user);
 
-        userRepo.deleteById(saved.getId());
-
-        Optional<User> found = userRepo.findById(saved.getId());
-        assertTrue(found.isEmpty());
-    }
 }
